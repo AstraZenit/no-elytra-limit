@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "no-elytra-limit",
+	"version": "${version}",
+	"name": "No Elytra Limit",
+	"description": "Removes the elytra speed cap",
+	"authors": [
+		"AstraZenit"
+	],
+	"contact": {},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.astrazenit.noelytralimit.NoElytraLimit"
+		],
+		"client": [
+			"com.astrazenit.noelytralimit.client.NoElytraLimitClient"
+		],
+		"modmenu": [
+			"com.astrazenit.noelytralimit.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"no-elytra-limit.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.2",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
