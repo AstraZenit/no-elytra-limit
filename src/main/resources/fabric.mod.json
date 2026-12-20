@@ -19,6 +19,9 @@
 		"main": [
 			"com.astrazenit.noelytralimit.NoElytraLimit"
 		],
+		"client": [
+			"com.astrazenit.noelytralimit.client.NoElytraLimitClient"
+		],
 		"modmenu": [
 			"com.astrazenit.noelytralimit.ModMenuIntegration"
 		]
