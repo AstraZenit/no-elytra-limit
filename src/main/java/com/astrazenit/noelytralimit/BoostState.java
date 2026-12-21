@@ -30,7 +30,7 @@ public class BoostState {
     public static void tickPlayer(PlayerEntity player) {
         UUID id = player.getUuid();
 
-        if (!player.isGliding()) {
+        if (!player.isFallFlying()) {
             CURRENT_MAX.remove(id);
             return;
         }

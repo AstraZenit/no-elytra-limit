@@ -113,7 +113,7 @@ public final class ElytraTrailManager {
         if (!player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)) {
             return false;
         }
-        if (player.isGliding()) {
+        if (player.isFallFlying()) {
             return true;
         }
         return !player.isOnGround()

@@ -28,7 +28,7 @@ public abstract class FireworkRocketEntityMixin {
         // Si el mod está apagado, no acumulamos boosts.
         if (!NoElytraLimit.ENABLED) return;
 
-        if (stuckTo instanceof PlayerEntity player && player.isGliding()) {
+        if (stuckTo instanceof PlayerEntity player && player.isFallFlying()) {
             BoostState.increaseMax(player.getUuid(), NoElytraLimit.ROCKET_MULTIPLIER, NoElytraLimit.MAX_SPEED);
         }
     }
@@ -38,7 +38,7 @@ public abstract class FireworkRocketEntityMixin {
         // Si el mod está apagado, devolvemos el valor vanilla (1.5).
         if (!NoElytraLimit.ENABLED) return original;
 
-        if (!(this.shooter instanceof PlayerEntity player) || !player.isGliding()) {
+        if (!(this.shooter instanceof PlayerEntity player) || !player.isFallFlying()) {
             return original;
         }
 

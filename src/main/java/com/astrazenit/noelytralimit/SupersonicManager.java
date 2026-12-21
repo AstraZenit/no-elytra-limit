@@ -186,7 +186,7 @@ public final class SupersonicManager {
     }
 
     private static boolean isElytraFlying(ServerPlayerEntity player) {
-        if (player.isGliding()) {
+        if (player.isFallFlying()) {
             return true;
         }
         return player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)

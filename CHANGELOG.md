@@ -4,7 +4,7 @@ Todos los cambios importantes de **No Elytra Limit** se documentan en este archi
 
 ## [2.0.0] - 2026-12-20
 
-Versión 2.0.0 disponible para **Minecraft 1.21.2, 26.1.2 y 26.4.1** (Fabric).
+Versión 2.0.0 disponible para **Minecraft 1.21.1, 1.21.2, 26.1.2 y 26.4.1** (Fabric).
 
 ### Añadido
 

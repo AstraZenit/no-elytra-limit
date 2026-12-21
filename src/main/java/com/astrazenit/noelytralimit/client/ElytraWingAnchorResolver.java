@@ -12,8 +12,8 @@ import org.joml.Vector3f;
  * Calcula la posición world de las puntas de las dos alas de la elytra replicando
  * exactamente la cadena de transformaciones que usa vanilla para renderizar la elytra
  * (pose de planeo, progreso de apertura, pitch de vuelo y ángulos reales de las alas
- * de ElytraFlightController). Así el ancla sigue la animación tanto con las alas
- * abiertas como plegadas/cerradas.
+ * de ElytraEntityModel en 1.21.1: elytraPitch/elytraYaw/elytraRoll). Así el ancla sigue
+ * la animación tanto con las alas abiertas como plegadas/cerradas.
  */
 public final class ElytraWingAnchorResolver {
     // Geometría de ElytraEntityModel: pétalos de 10x20x2 unidades con dilatación 1.
@@ -32,15 +32,15 @@ public final class ElytraWingAnchorResolver {
     public static Vec3d[] resolve(AbstractClientPlayerEntity player, float tickDelta) {
         Vec3d pos = player.getLerpedPos(tickDelta);
         float bodyYaw = MathHelper.lerpAngleDegrees(tickDelta, player.prevBodyYaw, player.bodyYaw);
-        float pitch = player.getLerpedPitch(tickDelta);
-        boolean gliding = player.isGliding();
+        float pitch = player.getPitch(tickDelta);
+        boolean gliding = player.isFallFlying();
 
-        float glidingTicks = player.getGlidingTicks() + tickDelta;
+        float glidingTicks = player.getFallFlyingTicks() + tickDelta;
         float glidingProgress = MathHelper.clamp(glidingTicks * glidingTicks / 100.0f, 0.0f, 1.0f);
 
-        float wingPitch = player.elytraFlightController.leftWingPitch(tickDelta);
-        float wingYaw = player.elytraFlightController.leftWingYaw(tickDelta);
-        float wingRoll = player.elytraFlightController.leftWingRoll(tickDelta);
+        float wingPitch = player.elytraPitch;
+        float wingYaw = player.elytraYaw;
+        float wingRoll = player.elytraRoll;
         boolean sneaking = player.isInSneakingPose();
 
         MatrixStack matrices = new MatrixStack();

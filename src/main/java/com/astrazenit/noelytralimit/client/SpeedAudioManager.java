@@ -41,7 +41,7 @@ public final class SpeedAudioManager {
         if (!NoElytraLimit.SPEED_AUDIO_ENABLED) {
             return false;
         }
-        if (player.isGliding()) {
+        if (player.isFallFlying()) {
             return true;
         }
         return player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)

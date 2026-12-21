@@ -34,7 +34,7 @@ public final class GlassBreakerManager {
             return;
         }
 
-        if (!player.isGliding() && !isFastFallingWithElytra(player)) {
+        if (!player.isFallFlying() && !isFastFallingWithElytra(player)) {
             return;
         }
 

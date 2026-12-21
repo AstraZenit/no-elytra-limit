@@ -19,7 +19,7 @@ public class SpeedometerManager {
             return;
         }
 
-        if (!player.isGliding()) {
+        if (!player.isFallFlying()) {
             lastPositions.remove(player.getUuid());
             return;
         }
