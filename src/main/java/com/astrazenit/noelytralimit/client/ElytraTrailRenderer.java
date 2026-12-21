@@ -44,6 +44,9 @@ public final class ElytraTrailRenderer {
     }
 
     public static void render(SubmitCustomGeometryEvent event) {
+        if (!NoElytraLimit.TRAILS_ENABLED) {
+            return;
+        }
         if (ElytraTrailManager.getTrails().isEmpty()) {
             return;
         }

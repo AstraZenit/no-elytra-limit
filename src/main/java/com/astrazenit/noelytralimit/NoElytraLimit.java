@@ -60,6 +60,7 @@ public class NoElytraLimit {
     public static int TRAIL_COLOR = 0x00FFFF;
     public static double TRAIL_DURATION = TrailConfig.DEFAULT_TRAIL_DURATION;
     public static double OTHERS_TRAIL_DURATION = TrailConfig.DEFAULT_OTHERS_TRAIL_DURATION;
+    public static boolean TRAILS_ENABLED = true;
     public static TrailStyle TRAIL_STYLE = TrailStyle.SOLID;
     public static TrailColorMode TRAIL_COLOR_MODE = TrailColorMode.FIXED;
     public static int[] TRAIL_GRADIENT_COLORS = TrailColorSelection.defaultGradientColors();

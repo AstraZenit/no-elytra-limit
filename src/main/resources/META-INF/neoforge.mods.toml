@@ -6,7 +6,7 @@ issueTrackerURL="https://github.com/AstraZenit/no-elytra-limit/issues"
 [[mods]]
 modId="no_elytra_limit"
 namespace="no-elytra-limit"
-version="2.0.1"
+version="2.0.2"
 displayName="No Elytra Limit"
 authors="AstraZenit"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/no-elytra-limit"

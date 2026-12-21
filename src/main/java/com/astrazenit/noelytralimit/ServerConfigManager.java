@@ -35,6 +35,7 @@ public final class ServerConfigManager {
             double maxSpeed,
             double rocketMultiplier,
             double trailDuration,
+            boolean trailsEnabled,
             boolean sonicBoomEnabled,
             boolean dopplerEnabled,
             boolean speedAudioEnabled
@@ -93,6 +94,7 @@ public final class ServerConfigManager {
                 NoElytraLimit.MAX_SPEED,
                 NoElytraLimit.ROCKET_MULTIPLIER,
                 NoElytraLimit.TRAIL_DURATION,
+                NoElytraLimit.TRAILS_ENABLED,
                 NoElytraLimit.SONIC_BOOM_ENABLED,
                 NoElytraLimit.DOPPLER_ENABLED,
                 NoElytraLimit.SPEED_AUDIO_ENABLED
@@ -118,7 +120,7 @@ public final class ServerConfigManager {
     }
 
     public static ServerConfig defaults() {
-        return new ServerConfig(300.0, 1.5, TrailConfig.DEFAULT_TRAIL_DURATION, true, true, true);
+        return new ServerConfig(300.0, 1.5, TrailConfig.DEFAULT_TRAIL_DURATION, true, true, true, true);
     }
 
     public static void load() {
@@ -160,12 +162,13 @@ public final class ServerConfigManager {
         Double maxSpeed = readDouble(obj, "maxSpeed");
         Double rocketMultiplier = readDouble(obj, "rocketMultiplier");
         Double trailDuration = readDouble(obj, "trailDuration");
+        Boolean trailsEnabledRaw = obj.has("trailsEnabled") ? readBoolean(obj, "trailsEnabled") : Boolean.TRUE;
         Boolean sonicBoomEnabled = readBoolean(obj, "sonicBoomEnabled");
         Boolean dopplerEnabled = readBoolean(obj, "dopplerEnabled");
         Boolean speedAudioEnabled = readBoolean(obj, "speedAudioEnabled");
 
         if (maxSpeed == null || rocketMultiplier == null || trailDuration == null
-                || sonicBoomEnabled == null || dopplerEnabled == null || speedAudioEnabled == null) {
+                || trailsEnabledRaw == null || sonicBoomEnabled == null || dopplerEnabled == null || speedAudioEnabled == null) {
             return null;
         }
 
@@ -181,7 +184,7 @@ public final class ServerConfigManager {
         }
 
         return new ServerConfig(maxSpeed, rocketMultiplier, trailDuration,
-                sonicBoomEnabled, dopplerEnabled, speedAudioEnabled);
+                trailsEnabledRaw, sonicBoomEnabled, dopplerEnabled, speedAudioEnabled);
     }
 
     private static Double readDouble(JsonObject obj, String key) {
@@ -218,6 +221,7 @@ public final class ServerConfigManager {
         obj.addProperty("maxSpeed", d.maxSpeed());
         obj.addProperty("rocketMultiplier", d.rocketMultiplier());
         obj.addProperty("trailDuration", d.trailDuration());
+        obj.addProperty("trailsEnabled", d.trailsEnabled());
         obj.addProperty("sonicBoomEnabled", d.sonicBoomEnabled());
         obj.addProperty("dopplerEnabled", d.dopplerEnabled());
         obj.addProperty("speedAudioEnabled", d.speedAudioEnabled());
@@ -239,6 +243,7 @@ public final class ServerConfigManager {
         NoElytraLimit.MAX_SPEED = current.maxSpeed();
         NoElytraLimit.ROCKET_MULTIPLIER = current.rocketMultiplier();
         NoElytraLimit.TRAIL_DURATION = current.trailDuration();
+        NoElytraLimit.TRAILS_ENABLED = current.trailsEnabled();
         NoElytraLimit.SONIC_BOOM_ENABLED = current.sonicBoomEnabled();
         NoElytraLimit.DOPPLER_ENABLED = current.dopplerEnabled();
         NoElytraLimit.SPEED_AUDIO_ENABLED = current.speedAudioEnabled();
@@ -252,6 +257,7 @@ public final class ServerConfigManager {
                 current.maxSpeed(),
                 current.rocketMultiplier(),
                 current.trailDuration(),
+                current.trailsEnabled(),
                 current.sonicBoomEnabled(),
                 current.dopplerEnabled(),
                 current.speedAudioEnabled()

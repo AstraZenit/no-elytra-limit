@@ -29,6 +29,7 @@ public final class TrailConfig {
     private static final String TRAIL_GRADIENT_COLORS_KEY = "trailGradientColors";
     private static final String LEGACY_TRAIL_RAINBOW_KEY = "trailRainbow";
     private static final String OTHERS_TRAIL_DURATION_KEY = "othersTrailDuration";
+    private static final String TRAIL_ENABLED_KEY = "trailsEnabled";
     private static final String SONIC_BOOM_ENABLED_KEY = "sonicBoomEnabled";
     private static final String SONIC_SPEED_KEY = "sonicSpeed";
     private static final String SONIC_BOOM_COOLDOWN_KEY = "sonicBoomCooldown";
@@ -137,6 +138,7 @@ public final class TrailConfig {
 
         NoElytraLimit.OTHERS_TRAIL_DURATION = normalizeOthersDuration(
                 readDouble(properties, OTHERS_TRAIL_DURATION_KEY, NoElytraLimit.OTHERS_TRAIL_DURATION));
+        NoElytraLimit.TRAILS_ENABLED = readBoolean(properties, TRAIL_ENABLED_KEY, NoElytraLimit.TRAILS_ENABLED);
 
         NoElytraLimit.SONIC_BOOM_ENABLED = readBoolean(properties, SONIC_BOOM_ENABLED_KEY, NoElytraLimit.SONIC_BOOM_ENABLED);
         NoElytraLimit.SONIC_SPEED = normalizeSonicSpeed(readDouble(properties, SONIC_SPEED_KEY, NoElytraLimit.SONIC_SPEED));
@@ -152,6 +154,7 @@ public final class TrailConfig {
     public static void save() {
         double trailDuration = NoElytraLimit.TRAIL_DURATION;
         double othersTrailDuration = NoElytraLimit.OTHERS_TRAIL_DURATION;
+        boolean trailsEnabled = NoElytraLimit.TRAILS_ENABLED;
         boolean sonicBoomEnabled = NoElytraLimit.SONIC_BOOM_ENABLED;
         boolean dopplerEnabled = NoElytraLimit.DOPPLER_ENABLED;
         boolean speedAudioEnabled = NoElytraLimit.SPEED_AUDIO_ENABLED;
@@ -161,6 +164,7 @@ public final class TrailConfig {
         if (FMLEnvironment.getDist() == Dist.CLIENT && ServerConfigClient.isActive()) {
             trailDuration = ServerConfigClient.localTrailDuration();
             othersTrailDuration = ServerConfigClient.localOthersTrailDuration();
+            trailsEnabled = ServerConfigClient.localTrailsEnabled();
             sonicBoomEnabled = ServerConfigClient.localSonicBoomEnabled();
             dopplerEnabled = ServerConfigClient.localDopplerEnabled();
             speedAudioEnabled = ServerConfigClient.localSpeedAudioEnabled();
@@ -174,6 +178,7 @@ public final class TrailConfig {
         properties.setProperty(TRAIL_GRADIENT_COLORS_KEY,
                 gradientColorsToString(TrailColorSelection.normalizeGradientColors(NoElytraLimit.TRAIL_GRADIENT_COLORS)));
         properties.setProperty(OTHERS_TRAIL_DURATION_KEY, Double.toString(othersTrailDuration));
+        properties.setProperty(TRAIL_ENABLED_KEY, Boolean.toString(trailsEnabled));
         properties.setProperty(SONIC_BOOM_ENABLED_KEY, Boolean.toString(sonicBoomEnabled));
         properties.setProperty(SONIC_SPEED_KEY, Double.toString(NoElytraLimit.SONIC_SPEED));
         properties.setProperty(SONIC_BOOM_COOLDOWN_KEY, Double.toString(NoElytraLimit.SONIC_BOOM_COOLDOWN));
@@ -239,6 +244,11 @@ public final class TrailConfig {
             normalized = Math.min(normalized, ServerConfigClient.serverTrailDuration());
         }
         NoElytraLimit.OTHERS_TRAIL_DURATION = normalized;
+        save();
+    }
+
+    public static void setTrailsEnabled(boolean enabled) {
+        NoElytraLimit.TRAILS_ENABLED = enabled;
         save();
     }
 
