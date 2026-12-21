@@ -2,6 +2,15 @@
 
 Todos los cambios importantes de **No Elytra Limit** se documentan en este archivo.
 
+## [2.0.2] - 2026-12-21
+
+### Añadido
+- Ajuste `trailsEnabled` para activar o desactivar las estelas de elytra.
+- Soporte de `trailsEnabled` en la configuración del cliente y en `no-elytra-limit-server.json`, con sincronización a los clientes.
+
+### Cambiado
+- Versión actualizada a `2.0.2`.
+
 ## [2.0.1] - 2026-12-21
 
 ### Cambiado

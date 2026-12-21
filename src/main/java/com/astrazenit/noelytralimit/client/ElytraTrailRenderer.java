@@ -44,6 +44,9 @@ public final class ElytraTrailRenderer {
         if (context.consumers() == null || context.matrixStack() == null) {
             return;
         }
+        if (!NoElytraLimit.TRAILS_ENABLED) {
+            return;
+        }
         if (ElytraTrailManager.getTrails().isEmpty()) {
             return;
         }
