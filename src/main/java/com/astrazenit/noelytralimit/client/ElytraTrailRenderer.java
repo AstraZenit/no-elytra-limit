@@ -44,6 +44,9 @@ public final class ElytraTrailRenderer {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
             return;
         }
+        if (!NoElytraLimit.TRAILS_ENABLED) {
+            return;
+        }
         if (ElytraTrailManager.getTrails().isEmpty()) {
             return;
         }
