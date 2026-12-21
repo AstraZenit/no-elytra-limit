@@ -19,6 +19,9 @@
 		"main": [
 			"com.astrazenit.noelytralimit.NoElytraLimit"
 		],
+		"client": [
+			"com.astrazenit.noelytralimit.client.NoElytraLimitClient"
+		],
 		"modmenu": [
 			"com.astrazenit.noelytralimit.ModMenuIntegration"
 		]
@@ -28,7 +31,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.1.2",
+		"minecraft": "~26.1.1",
 		"java": ">=25",
 		"fabric-api": "*",
 		"cloth-config": "*",
