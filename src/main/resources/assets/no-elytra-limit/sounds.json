@@ -1,0 +1,32 @@
+{
+  "sonic_boom": {
+    "sounds": [
+      {
+        "name": "no-elytra-limit:sonic_boom",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 384
+      }
+    ]
+  },
+  "flyby": {
+    "sounds": [
+      {
+        "name": "no-elytra-limit:flyby",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 256
+      }
+    ]
+  },
+  "speed_wind": {
+    "sounds": [
+      {
+        "name": "no-elytra-limit:speed_wind",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  }
+}
