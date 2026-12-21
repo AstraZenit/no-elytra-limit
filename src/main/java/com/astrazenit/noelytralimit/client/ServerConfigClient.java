@@ -16,6 +16,7 @@ public final class ServerConfigClient {
     private static double localTrailDuration;
     private static double localOthersTrailDuration;
     private static boolean localSonicBoomEnabled;
+    private static boolean localTrailsEnabled;
     private static boolean localDopplerEnabled;
     private static boolean localSpeedAudioEnabled;
 
@@ -38,6 +39,7 @@ public final class ServerConfigClient {
             localTrailDuration = NoElytraLimit.TRAIL_DURATION;
             localOthersTrailDuration = NoElytraLimit.OTHERS_TRAIL_DURATION;
             localSonicBoomEnabled = NoElytraLimit.SONIC_BOOM_ENABLED;
+            localTrailsEnabled = NoElytraLimit.TRAILS_ENABLED;
             localDopplerEnabled = NoElytraLimit.DOPPLER_ENABLED;
             localSpeedAudioEnabled = NoElytraLimit.SPEED_AUDIO_ENABLED;
             active = true;
@@ -51,6 +53,7 @@ public final class ServerConfigClient {
         NoElytraLimit.OTHERS_TRAIL_DURATION = serverTrailDuration >= 0.0
                 ? Math.min(localOthersTrailDuration, serverTrailDuration)
                 : localOthersTrailDuration;
+        NoElytraLimit.TRAILS_ENABLED = payload.trailsEnabled();
         NoElytraLimit.SONIC_BOOM_ENABLED = payload.sonicBoomEnabled();
         NoElytraLimit.DOPPLER_ENABLED = payload.dopplerEnabled();
         NoElytraLimit.SPEED_AUDIO_ENABLED = payload.speedAudioEnabled();
@@ -65,6 +68,7 @@ public final class ServerConfigClient {
         NoElytraLimit.TRAIL_DURATION = localTrailDuration;
         NoElytraLimit.OTHERS_TRAIL_DURATION = localOthersTrailDuration;
         NoElytraLimit.SONIC_BOOM_ENABLED = localSonicBoomEnabled;
+        NoElytraLimit.TRAILS_ENABLED = localTrailsEnabled;
         NoElytraLimit.DOPPLER_ENABLED = localDopplerEnabled;
         NoElytraLimit.SPEED_AUDIO_ENABLED = localSpeedAudioEnabled;
         active = false;
@@ -80,6 +84,10 @@ public final class ServerConfigClient {
 
     public static double localOthersTrailDuration() {
         return localOthersTrailDuration;
+    }
+
+    public static boolean localTrailsEnabled() {
+        return localTrailsEnabled;
     }
 
     public static boolean localSonicBoomEnabled() {
