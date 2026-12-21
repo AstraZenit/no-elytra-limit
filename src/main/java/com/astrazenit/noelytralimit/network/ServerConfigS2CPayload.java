@@ -13,6 +13,7 @@ public record ServerConfigS2CPayload(
         double maxSpeed,
         double rocketMultiplier,
         double trailDuration,
+        boolean trailsEnabled,
         boolean sonicBoomEnabled,
         boolean dopplerEnabled,
         boolean speedAudioEnabled
@@ -25,6 +26,7 @@ public record ServerConfigS2CPayload(
                 buf.writeDouble(value.maxSpeed);
                 buf.writeDouble(value.rocketMultiplier);
                 buf.writeDouble(value.trailDuration);
+                buf.writeBoolean(value.trailsEnabled);
                 buf.writeBoolean(value.sonicBoomEnabled);
                 buf.writeBoolean(value.dopplerEnabled);
                 buf.writeBoolean(value.speedAudioEnabled);
@@ -33,6 +35,7 @@ public record ServerConfigS2CPayload(
                     buf.readDouble(),
                     buf.readDouble(),
                     buf.readDouble(),
+                    buf.readBoolean(),
                     buf.readBoolean(),
                     buf.readBoolean(),
                     buf.readBoolean()
