@@ -65,6 +65,18 @@ public class ModMenuIntegration implements ModMenuApi {
             }
             general.addEntry(rocketEntry);
 
+            AbstractConfigListEntry<?> trailsEnabledEntry = entryBuilder.startBooleanToggle(
+                            optionLabel("no-elytra-limit.option.trails_enabled", serverLocked),
+                            NoElytraLimit.TRAILS_ENABLED)
+                    .setDefaultValue(true)
+                    .setTooltip(tooltip("no-elytra-limit.tooltip.trails_enabled", serverLocked))
+                    .setSaveConsumer(TrailConfig::setTrailsEnabled)
+                    .build();
+            if (serverLocked) {
+                trailsEnabledEntry.setEditable(false);
+            }
+            general.addEntry(trailsEnabledEntry);
+
             TrailColorSelection currentSelection = new TrailColorSelection(
                     NoElytraLimit.TRAIL_COLOR_MODE,
                     NoElytraLimit.TRAIL_COLOR,
