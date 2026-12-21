@@ -2,6 +2,13 @@
 
 Todos los cambios importantes de **No Elytra Limit** se documentan en este archivo.
 
+## [2.0.1] - 2026-12-21
+
+### Cambiado
+- Enlace de la página del mod actualizado de Modrinth a CurseForge.
+- Versión del mod actualizada a `2.0.1`.
+- El nombre de los archivos `.jar` ahora incluye la versión de Minecraft (`-<versión>`).
+
 ## [2.0.0] - 2026-12-20
 
 Versión 2.0.0 disponible para **Minecraft 1.21.2, 26.1.2 y 26.4.1** (Fabric).
