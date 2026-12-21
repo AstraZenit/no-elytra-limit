@@ -36,6 +36,11 @@ public final class ElytraTrailManager {
     public static void tick(Minecraft client) {
         currentTick++;
 
+        if (!NoElytraLimit.TRAILS_ENABLED) {
+            clearData();
+            return;
+        }
+
         if (client.player == null || client.level == null) {
             clearData();
             return;
